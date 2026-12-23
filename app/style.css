@@ -272,6 +272,9 @@
     object-fit: contain;
     object-position: right;
   }
+  .hero-frame video:not([data-moving]) {
+    opacity: 0;
+  }
   .hero-art button {
     position: absolute;
     bottom: 0;

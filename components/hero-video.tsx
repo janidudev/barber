@@ -7,12 +7,14 @@ const still = "(prefers-reduced-motion: reduce)";
 
 /**
  * The still picture arrives with the page. The video is fetched afterwards,
- * plays once, and pauses whenever it is off screen.
+ * plays once, and pauses whenever it is off screen. It stays invisible until it
+ * has a moving frame, so phones never show their own video placeholder.
  */
 export function HeroVideo() {
   const video = useRef<HTMLVideoElement>(null);
   const stopped = useRef(false);
   const [src, setSrc] = useState<string>();
+  const [moving, setMoving] = useState(false);
   const [state, setState] = useState<
     "waiting" | "playing" | "paused" | "ended"
   >("waiting");
@@ -73,6 +75,10 @@ export function HeroVideo() {
             playsInline
             preload="auto"
             aria-hidden
+            data-moving={moving || undefined}
+            onTimeUpdate={(e) => {
+              if (e.currentTarget.currentTime > 0) setMoving(true);
+            }}
             onPlaying={() => setState("playing")}
             onPause={(e) =>
               setState(e.currentTarget.ended ? "ended" : "paused")
