@@ -1,0 +1,37 @@
+{
+  "name": "barber",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "budget": "node scripts/budget.mjs",
+    "performance:audit": "janidudev-performance audit",
+    "performance:check": "janidudev-performance check",
+    "performance:baseline": "janidudev-performance baseline",
+    "performance:verify": "npm run build && npm run performance:check"
+  },
+  "dependencies": {
+    "@vercel/speed-insights": "2.1.1",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@janidudev/performance": "file:vendor/performance",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.10.3",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  }
+}

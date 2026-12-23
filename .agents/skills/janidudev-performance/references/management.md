@@ -1,0 +1,1 @@
+Management only. Keep read-only and owner checks server-side. Preserve the 20+1 cursor limit and matching index. Update the affected TanStack Query item from the mutation response. Keep Redis summaries short-lived, abort obsolete reads and invalidate only the affected service URL. Test viewer denial, concurrent edits and public regeneration.

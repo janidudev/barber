@@ -1,0 +1,1 @@
+Keep page and layout server-rendered. Isolate interactive controls. Check route gzip bytes and avoid shipping dashboard dependencies on public pages. Use image dimensions, accurate sizes and lazy loading below the fold. Verify the LCP element before preloading. Test on a narrow viewport. Treat the image source budget as advisory. Keep the landing profile database-free.
